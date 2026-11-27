@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ragdoll Frontline — Free 3D Wave Defense Battlefield Shooter</title>
+  <meta name="description" content="Ragdoll Frontline is a free browser 3D third-person shooter: hold the line against waves of enemy soldiers across 24 realistic battlefields, deploy turrets and mines, and destroy 4 boss war vehicles. Ragdoll physics included. No download, play instantly." />
+  <meta name="keywords" content="ragdoll frontline, ragdoll game, free shooter game, browser shooter, 3d war game, wave defense, battlefield game, soldier game, physics ragdoll shooter, three.js game, online war game, no download games" />
+  <meta name="theme-color" content="#20261c" />
+  <meta name="author" content="Pipy Games" />
+
+  <!-- Open Graph / 社媒分享预览（数值由 main.js 按语言/落地链接动态刷新） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ragdoll Frontline — 3D Wave Defense Battlefield Shooter" />
+  <meta property="og:description" content="Hold the line across 24 realistic battlefields, shred enemy squads into ragdolls, and destroy 4 boss war vehicles. Free in your browser." />
+  <meta property="og:image" content="assets/images/og-cover.jpg" />
+  <meta property="og:url" content="https://pipygames.com/games/ragdoll-frontline/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ragdoll Frontline — 3D Battlefield Wave Shooter" />
+  <meta name="twitter:description" content="24 operations, 5 weapons, tactical gear, 4 boss war vehicles, ragdoll physics. Play in your browser." />
+  <meta name="twitter:image" content="assets/images/og-cover.jpg" />
+
+  <link rel="icon" href="assets/images/emblem.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/emblem.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+</head>
+<body>
+  <!-- 3D 画布 -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 所有 DOM 界面由 src/ui/ui.js 生成 -->
+  <div id="ui"></div>
+
+  <!-- 移动端提示（本作为键鼠游戏，触屏只做提示） -->
+  <div id="touch-note" class="touch-note">
+    <div class="tn-box">
+      <h3>Desktop only</h3>
+      <p>Ragdoll Frontline needs a keyboard + mouse. Please open it on a computer.</p>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./lib/three.module.js"
+    }
+  }
+  </script>
+
+  <!-- 公共 SDK：远程优先，加载失败回退本地（window.GameSDK / window.SDK_CONFIG）
+       回退必须用 document.write 在解析阶段同步注入：用 appendChild 动态插入会晚于
+       后面的 type="module"（module 默认 defer），导致 window.GameSDK 为 null，
+       域名锁 / 埋点 / 反调试 / 存档校验在首次加载时集体失效。 -->
+  <script>
+    window.__RFL_SDK_FALLBACK__ = function () {
+      document.write('<script src="src/sdk/sdk.config.js"><\/script>');
+      document.write('<script src="src/sdk/gamesdk.js"><\/script>');
+    };
+  </script>
+  <script src="https://pipygames.com/sdk/pipysdk.min.js"
+    onerror="window.__RFL_SDK_FALLBACK__()"></script>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
